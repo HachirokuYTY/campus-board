@@ -1,0 +1,32 @@
+<view class="sb">
+  <view class="sb-field">
+    <text class="sb-ico">🔍</text>
+
+    <view class="sb-input-wrap">
+      <input
+        class="sb-input"
+        value="{{inner}}"
+        confirm-type="search"
+        bindinput="onInput"
+        bindconfirm="onConfirm"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+      />
+      <view class="sb-hint" wx:if="{{!inner && !focused}}">
+        <block wx:for="{{hints}}" wx:key="*this">
+          <text class="sb-hint-item" wx:if="{{index === hintIndex}}">{{item}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="sb-clear" wx:if="{{inner}}" catchtap="onClear">✕</view>
+  </view>
+
+  <view class="sb-filter press" wx:if="{{showFilter}}" bindtap="onFilter">
+    <view class="funnel">
+      <view class="funnel-bar b1"></view>
+      <view class="funnel-bar b2"></view>
+      <view class="funnel-bar b3"></view>
+    </view>
+  </view>
+</view>

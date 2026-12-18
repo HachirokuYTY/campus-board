@@ -1,0 +1,124 @@
+.page { padding: 32rpx 32rpx 200rpx; background: #FFF9EF; min-height: 100vh; box-sizing: border-box; }
+
+/* ===== 个人信息卡 ===== */
+.profile { display: flex; align-items: center; margin-bottom: 24rpx; }
+.avatar {
+  width: 112rpx; height: 112rpx; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  border: 3rpx solid #3BA776;
+}
+.avatar.placeholder {
+  background: linear-gradient(180deg, #E3B77A, #C98B4B); color: #4A3423;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40rpx; font-weight: 700; border-color: #C98B4B;
+}
+.profile-info { flex: 1; margin-left: 24rpx; }
+.profile-name { font-size: 34rpx; font-weight: 700; color: #2F3A34; }
+.verified {
+  font-size: 20rpx; padding: 4rpx 14rpx; border-radius: 14rpx;
+  background: #E8F5EF; color: #3BA776; margin-left: 12rpx; font-weight: 500;
+}
+.profile-member {
+  display: inline-block; margin-top: 10rpx; padding: 4rpx 16rpx;
+  background: #FFF4D9; color: #B8862E; border-radius: 14rpx; font-size: 20rpx;
+}
+.edit {
+  padding: 10rpx 24rpx; border: 1rpx solid #EFE7DA; border-radius: 24rpx;
+  font-size: 24rpx; color: #6C7A70;
+}
+
+/* ===== 数据区 ===== */
+.stats { display: flex; align-items: center; margin-bottom: 24rpx; padding: 32rpx 0; }
+.stat { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-wood { width: 48rpx; height: 48rpx; border-radius: 14rpx; background-size: 28rpx 28rpx; margin-bottom: 12rpx; }
+.stat-num { font-size: 42rpx; font-weight: 700; color: #2F3A34; }
+.stat-label { font-size: 22rpx; color: #A3ADA5; margin-top: 6rpx; }
+.stat-divider { width: 1rpx; height: 72rpx; background: #EFE7DA; }
+/* 余额下的「充值 / 明细」胶囊 */
+.stat-actions { display: flex; margin-top: 10rpx; }
+.recharge-tag {
+  padding: 2rpx 18rpx; margin: 0 4rpx;
+  font-size: 20rpx; line-height: 1.8;
+  color: #FFFFFF;
+  background: #FF7A45;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 122, 69, 0.28);
+}
+.recharge-tag.ghost {
+  color: #6C7A70;
+  background: #F1EDE6;
+  box-shadow: none;
+}
+
+/* ===== 会员权益横幅 ===== */
+.member-banner { background: #FFFBF0; margin-bottom: 24rpx; }
+.mb-top { display: flex; justify-content: space-between; align-items: center; }
+.mb-title { font-size: 28rpx; font-weight: 600; color: #4A3423; }
+.mb-more { font-size: 24rpx; color: #B8862E; }
+.mb-perks { display: flex; margin-top: 24rpx; }
+.mb-perk { display: flex; align-items: center; margin-right: 40rpx; }
+.mb-wood { width: 44rpx; height: 44rpx; border-radius: 12rpx; background-size: 26rpx 26rpx; }
+.mb-perk-text { font-size: 22rpx; color: #6C7A70; margin-left: 10rpx; }
+
+/* ===== 功能入口分组 ===== */
+.group { margin-bottom: 24rpx; }
+.group-title { font-size: 28rpx; font-weight: 600; color: #2F3A34; margin-bottom: 20rpx; }
+.group-scroll { white-space: nowrap; }
+.group-item { display: inline-flex; flex-direction: column; align-items: center; width: 140rpx; }
+.group-wood { width: 84rpx; height: 84rpx; border-radius: 24rpx; background-size: 44rpx 44rpx; }
+.group-name { font-size: 22rpx; color: #6C7A70; margin-top: 12rpx; }
+
+/* ===== 消息通知 ===== */
+.notice { display: flex; align-items: center; margin-bottom: 24rpx; }
+.notice-wood { width: 52rpx; height: 52rpx; border-radius: 14rpx; background-size: 30rpx 30rpx; flex-shrink: 0; }
+.notice-text { flex: 1; margin-left: 16rpx; font-size: 24rpx; color: #6C7A70; }
+.notice-badge {
+  min-width: 32rpx; height: 32rpx; padding: 0 8rpx; border-radius: 16rpx;
+  background: #E8553E; color: #fff; font-size: 20rpx;
+  display: flex; align-items: center; justify-content: center; margin-right: 12rpx;
+}
+.notice-arrow { color: #C9C2B8; font-size: 36rpx; }
+
+/* ===== 分段 Tab ===== */
+.seg { display: flex; margin: 8rpx 0 24rpx; }
+.seg-item {
+  flex: 1; text-align: center; padding: 18rpx 0; font-size: 28rpx; color: #6C7A70;
+  border-bottom: 4rpx solid transparent;
+}
+.seg-item.active { color: #3BA776; font-weight: 600; border-bottom-color: #3BA776; }
+
+/* ===== 任务卡片（复用） ===== */
+.task-card { margin-bottom: 24rpx; }
+.task-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cat-tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 64rpx; height: 52rpx; padding: 0 16rpx;
+  font-size: 22rpx; border-radius: 12rpx;
+  background: #FFF0E5; color: #E8752E; font-weight: 600;
+}
+.task-title { font-size: 32rpx; font-weight: 600; color: #2F3A34; margin-top: 20rpx; }
+.task-bottom { display: flex; align-items: center; margin-top: 20rpx; }
+.task-price { color: #FF8A4C; font-weight: 700; font-size: 38rpx; }
+.task-meta { margin-left: 16rpx; font-size: 22rpx; color: #A3ADA5; }
+
+/* ===== 彩色功能图标（白色线性符号） ===== */
+.fn-icon {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #FFB020;
+  box-shadow: 0 6rpx 16rpx rgba(74, 52, 35, 0.10);
+}
+.fn-balance { background-color: #FFB020; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='13' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='M16 15h2'/%3E%3C/svg%3E"); }
+.fn-growth { background-color: #3BA776; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V11'/%3E%3Cpath d='M12 11c0-4 3-6 7-6 0 4-3 6-7 6z'/%3E%3Cpath d='M12 14c0-3-2-5-6-5 0 3 2 5 6 5z'/%3E%3C/svg%3E"); }
+.fn-badge { background-color: #D4A017; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='5'/%3E%3Cpath d='M9 14l-2 7 5-3 5 3-2-7'/%3E%3C/svg%3E"); }
+.fn-coupon { background-color: #FF8A4C; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z'/%3E%3Cpath d='M13 6v10'/%3E%3C/svg%3E"); }
+.fn-service { background-color: #26C6DA; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14v-2a8 8 0 0 1 16 0v2'/%3E%3Crect x='3' y='14' width='4' height='6' rx='2'/%3E%3Crect x='17' y='14' width='4' height='6' rx='2'/%3E%3C/svg%3E"); }
+.fn-gift { background-color: #F06292; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='13' rx='2'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E"); }
+.fn-reward { background-color: #FFB020; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='13' rx='2'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E"); }
+.fn-rank { background-color: #E8553E; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0V4z'/%3E%3Cpath d='M7 6H4a3 3 0 0 0 3 3'/%3E%3Cpath d='M17 6h3a3 3 0 0 1-3 3'/%3E%3Cpath d='M12 14v4M8 21h8'/%3E%3C/svg%3E"); }
+.fn-member { background-color: #D4A017; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l4 4 5-7 5 7 4-4v11H3V7z'/%3E%3C/svg%3E"); }
+.fn-invite { background-color: #3BA776; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21a7 7 0 0 1 14 0'/%3E%3Cpath d='M19 8v6M16 11h6'/%3E%3C/svg%3E"); }
+.fn-favorite { background-color: #F06292; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-4.5-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 12c0 4.5-7 9-7 9z'/%3E%3C/svg%3E"); }
+.fn-trace { background-color: #4A90E2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z'/%3E%3Ccircle cx='12' cy='10' r='2'/%3E%3C/svg%3E"); }
+.fn-help { background-color: #26C6DA; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14v-2a8 8 0 0 1 16 0v2'/%3E%3Crect x='3' y='14' width='4' height='6' rx='2'/%3E%3Crect x='17' y='14' width='4' height='6' rx='2'/%3E%3C/svg%3E"); }
+.fn-setting { background-color: #8E8E93; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1'/%3E%3C/svg%3E"); }
+.fn-notice { background-color: #FF8A4C; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z'/%3E%3Cpath d='M10 21a2 2 0 0 0 4 0'/%3E%3C/svg%3E"); }

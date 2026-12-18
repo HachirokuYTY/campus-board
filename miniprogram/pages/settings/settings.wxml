@@ -1,0 +1,42 @@
+<view class="page {{themeClass}}">
+  <!-- 用户信息 + 头像 -->
+  <view class="user-card card" wx:if="{{userInfo}}">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+      <view class="avatar placeholder" wx:else>{{userInfo.nickname ? userInfo.nickname[0] : '我'}}</view>
+    </button>
+    <view class="u-info">
+      <view class="u-name">{{userInfo.nickname || '微信用户'}}</view>
+      <view class="u-sub">{{userInfo.verified ? '✓ 已实名认证' : '未实名认证'}}</view>
+      <view class="u-hint">点击头像更换</view>
+    </view>
+  </view>
+
+  <!-- 外观 -->
+  <view class="card group">
+    <view class="group-title">外观主题</view>
+    <view class="theme-switch">
+      <segmented options="{{themeOptions}}" active="{{themeMode}}" bindchange="onThemeChange" />
+    </view>
+    <view class="group-note">深色模式会在晚上自动护眼，也可以手动固定一种主题</view>
+  </view>
+
+  <!-- 通用设置 -->
+  <view class="card group">
+    <view class="cell" bindtap="editName">
+      <view class="cell-label">更改用户名</view>
+      <view class="cell-value">{{userInfo ? (userInfo.nickname || '未设置') : ''}} ›</view>
+    </view>
+    <view class="cell" bindtap="clearCache">
+      <view class="cell-label">清除缓存</view>
+      <view class="cell-value">{{cacheSize}} ›</view>
+    </view>
+    <view class="cell" bindtap="about">
+      <view class="cell-label">关于校园委托板</view>
+      <view class="cell-value">v{{version}} ›</view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{userInfo}}" bindtap="logout">退出登录</view>
+</view>

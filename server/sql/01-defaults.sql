@@ -1,0 +1,20 @@
+-- 基础角色、勋章和平台配置，不含业务数据或账号。
+USE campus_task;
+INSERT IGNORE INTO `admin_roles` (`code`,`name`,`perms`,`is_super`,`created_at`) VALUES ('ops','运营专员','[\"dashboard:view\",\"task:view\",\"task:review\",\"task:offline\",\"user:view\",\"verify:view\",\"verify:review\",\"dispute:view\",\"dispute:verdict\",\"item:view\",\"report:view\"]',0,'2026-10-22 14:10:32.000');
+INSERT IGNORE INTO `admin_roles` (`code`,`name`,`perms`,`is_super`,`created_at`) VALUES ('super','超级管理员','[\"*\"]',1,'2026-10-22 14:10:32.000');
+INSERT IGNORE INTO `badges` (`id`,`name`,`icon`,`description`,`condition_type`,`condition_value`) VALUES (1,'初来乍到','🎒','完成首个委托任务','complete_task',1);
+INSERT IGNORE INTO `badges` (`id`,`name`,`icon`,`description`,`condition_type`,`condition_value`) VALUES (2,'接单达人','🤝','成功完成5个委托任务','complete_task',5);
+INSERT IGNORE INTO `badges` (`id`,`name`,`icon`,`description`,`condition_type`,`condition_value`) VALUES (3,'发布先锋','📢','发布10个委托任务','publish_task',10);
+INSERT IGNORE INTO `badges` (`id`,`name`,`icon`,`description`,`condition_type`,`condition_value`) VALUES (4,'热心肠','❤️','发布5个校园故事','publish_story',5);
+INSERT IGNORE INTO `badges` (`id`,`name`,`icon`,`description`,`condition_type`,`condition_value`) VALUES (5,'好评如潮','⭐','累计获得10次好评','good_review',10);
+INSERT IGNORE INTO `member_levels` (`level`,`name`,`min_growth`,`discount`,`icon`,`perks`,`status`,`updated_at`) VALUES (0,'普通会员',0,'1.00','🥉','[\"基础接单权限\",\"信用分保护机制\"]',1,'2026-11-10 22:10:09.000');
+INSERT IGNORE INTO `member_levels` (`level`,`name`,`min_growth`,`discount`,`icon`,`perks`,`status`,`updated_at`) VALUES (1,'银牌会员',200,'0.98','🥈','[\"任务优先展示\",\"提现手续费 8 折\",\"专属徽章\"]',1,'2026-11-10 22:10:09.000');
+INSERT IGNORE INTO `member_levels` (`level`,`name`,`min_growth`,`discount`,`icon`,`perks`,`status`,`updated_at`) VALUES (2,'金牌会员',800,'0.95','🥇','[\"专属客服通道\",\"提现手续费 5 折\",\"纠纷优先处理\"]',1,'2026-11-10 22:10:09.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (1,'platform.name','basic','平台名称','校园委托','text','展示在小程序与后台标题','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (2,'platform.slogan','basic','平台标语','让校园互助更简单','text','登录页与小程序的 slogan','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (4,'platform.campus_list','basic','校区列表','主校区,老校区,南校区','textarea','逗号分隔，用户注册与筛选使用','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (5,'task.auto_review','task','任务自动过审','0','switch','开启后机审未命中敏感词直接上架','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (6,'task.max_budget','task','单任务积分上限','100','number','超过需人工审核','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (7,'task.review_sla_minutes','task','审核时效（分钟）','60','number','超时标红提醒运营','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (11,'report.auto_hide_threshold','report','举报自动下架阈值','3','number','同一目标被举报达该次数自动下架','2026-11-10 22:00:32.000');
+INSERT IGNORE INTO `system_configs` (`id`,`cfg_key`,`cfg_group`,`label`,`value`,`type`,`remark`,`updated_at`) VALUES (12,'ops.tabs_enabled','ops','多标签页默认开启','1','switch','后台顶栏多页签，本地可覆盖','2026-11-10 22:00:32.000');

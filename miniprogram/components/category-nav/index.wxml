@@ -1,0 +1,24 @@
+<scroll-view
+  class="cats"
+  scroll-x
+  enhanced
+  show-scrollbar="{{false}}"
+  scroll-into-view="{{intoView}}"
+  scroll-with-animation
+>
+  <view class="cats-inner">
+    <view
+      class="cat {{active === item.value ? 'on' : ''}}"
+      id="cat-{{index}}"
+      wx:for="{{list}}"
+      wx:key="key"
+      data-value="{{item.value}}"
+      bindtap="onTap"
+    >
+      <view class="cat-circle tint-{{item.tint}}">
+        <text class="cat-emoji">{{item.emoji}}</text>
+      </view>
+      <text class="cat-label">{{item.label}}</text>
+    </view>
+  </view>
+</scroll-view>

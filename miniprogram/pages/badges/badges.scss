@@ -1,0 +1,20 @@
+.page { padding: 24rpx; padding-bottom: 80rpx; }
+
+.head { text-align: center; margin-bottom: 24rpx; }
+.head-title { font-size: 36rpx; font-weight: 700; }
+.head-sub { font-size: 26rpx; color: var(--c-text-3); margin-top: 12rpx; }
+
+.badge-grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.badge-item {
+  width: 48%; margin-bottom: 24rpx; text-align: center;
+  padding: 32rpx 20rpx;
+}
+.badge-item.locked { opacity: 0.5; }
+.badge-icon { font-size: 80rpx; }
+.badge-name { font-size: 30rpx; font-weight: 700; margin-top: 16rpx; }
+.badge-desc { font-size: 24rpx; color: var(--c-text-3); margin-top: 8rpx; min-height: 64rpx; }
+.badge-state {
+  display: inline-block; margin-top: 16rpx; padding: 6rpx 20rpx;
+  border-radius: 20rpx; font-size: 22rpx; background: var(--c-border); color: var(--c-text-3);
+}
+.badge-state.on { background: var(--c-success-soft); color: var(--c-success); }

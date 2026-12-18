@@ -1,0 +1,20 @@
+<view class="page {{themeClass}}">
+  <view class="card head">
+    <view class="head-title">🏆 院系活力榜</view>
+    <view class="head-sub">完成委托、发布故事均可为院系贡献活力值</view>
+  </view>
+
+  <view class="rank-list">
+    <view class="rank-item card" wx:for="{{list}}" wx:key="department">
+      <view class="rank-num {{index < 3 ? 'top' : ''}}">
+        {{index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1}}
+      </view>
+      <view class="rank-info">
+        <view class="rank-dept">{{item.department}}</view>
+        <view class="rank-members">{{item.members}} 人参与</view>
+      </view>
+      <view class="rank-total">{{item.total}} 活力值</view>
+    </view>
+    <view wx:if="{{list.length === 0}}" class="empty">暂无数据，快去参与活动为院系争光吧～</view>
+  </view>
+</view>

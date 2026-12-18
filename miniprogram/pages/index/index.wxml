@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 标题栏 -->
+  <view class="topbar">
+    <view class="topbar-left">
+      <view class="page-title">任务广场</view>
+      <view class="page-sub">发现身边的校园任务</view>
+    </view>
+    <view class="topbar-right">
+      <view class="topbar-icon icon-search {{searchOpen ? 'on' : ''}}" bindtap="toggleSearch"></view>
+      <view class="topbar-icon icon-bell" bindtap="goNotifications">
+        <view class="badge" wx:if="{{unreadCount > 0}}">{{unreadCount > 99 ? '99+' : unreadCount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏（点右上角放大镜展开） -->
+  <view class="search-wrap" wx:if="{{searchOpen}}">
+    <search-bar value="{{keyword}}" hints="{{searchHints}}"
+                bind:input="onSearchInput" bind:search="onSearchConfirm" />
+  </view>
+
+  <!-- 状态筛选（单行横滑） -->
+  <scroll-view class="chip-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="chip {{status === 'all' ? 'active' : ''}}" data-status="all" bindtap="onStatus">全部</view>
+    <view class="chip {{status === '0' ? 'active' : ''}}" data-status="0" bindtap="onStatus">待接单</view>
+    <view class="chip {{status === '2' ? 'active' : ''}}" data-status="2" bindtap="onStatus">运行中</view>
+    <view class="chip {{status === '4' ? 'active' : ''}}" data-status="4" bindtap="onStatus">已完成</view>
+  </scroll-view>
+
+  <!-- 任务分类彩色图标横滑（单行） -->
+  <scroll-view class="cat-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cat-item" wx:for="{{categories}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="onCategory">
+      <view class="cat-icon {{item.icon}}"></view>
+      <view class="cat-name {{activeCategory === item.key ? 'active' : ''}}">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 区块标题 -->
+  <view class="section-head">
+    <view class="section-title">{{keyword ? '搜索「' + keyword + '」' : '最新任务'}}</view>
+    <view class="section-more" wx:if="{{!keyword}}">查看更多 ›</view>
+  </view>
+
+  <!-- 任务卡片列表 -->
+  <view class="task-list">
+    <view class="task-card card" wx:for="{{list}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="goDetail">
+      <view class="task-top">
+        <view class="cat-tag">{{item.woodTag}}</view>
+        <view class="tag tag-{{STATUS[item.status].type}}">{{STATUS[item.status].text}}</view>
+      </view>
+      <view class="task-title">{{item.title}}</view>
+      <view class="task-desc">{{item.description}}</view>
+      <view class="task-bottom">
+        <view class="task-price">{{item.budget}} 积分</view>
+        <view class="task-meta">{{item.participants}}人参与 · {{item.timeText}}</view>
+        <view class="task-btn" catchtap="goAccept" data-id="{{item.id}}">{{item.status === 0 ? '查看接单' : '查看详情'}}</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+      <view class="empty-wood">空</view>
+      <view>暂无任务，去发布一个吧</view>
+    </view>
+    <view class="load-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="load-tip" wx:if="{{finished && list.length > 0}}">没有更多了</view>
+  </view>
+
+  <!-- 发布胶囊按钮 -->
+  <view class="fab" bindtap="goPublish">＋ 发布任务</view>
+</view>

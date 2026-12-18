@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+project.private.config.json
+miniprogram/utils/deploy.local.ts
+server/uploads/
+*.log

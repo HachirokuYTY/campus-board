@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "供需市场",
+  "navigationBarBackgroundColor": "#ffaf7a",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#fff8f1",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "category-nav": "/components/category-nav/index",
+    "empty-state": "/components/empty-state/index",
+    "fab": "/components/fab/index",
+    "skeleton": "/components/skeleton/index"
+  }
+}

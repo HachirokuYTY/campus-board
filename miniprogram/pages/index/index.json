@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "任务广场",
+  "navigationBarBackgroundColor": "#ffaf7a",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#fff8f1",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search-bar": "/components/search-bar/index",
+    "segmented": "/components/segmented/index",
+    "category-nav": "/components/category-nav/index",
+    "task-card": "/components/task-card/index",
+    "empty-state": "/components/empty-state/index",
+    "fab": "/components/fab/index",
+    "skeleton": "/components/skeleton/index"
+  }
+}

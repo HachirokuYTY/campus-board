@@ -1,0 +1,14 @@
+<view class="seg">
+  <view
+    class="seg-slider"
+    style="width: calc((100% - 12rpx) / {{count || 1}}); transform: translateX({{index * 100}}%)"
+  ></view>
+
+  <view
+    class="seg-item {{active === item.value ? 'on' : ''}}"
+    wx:for="{{options}}"
+    wx:key="value"
+    data-value="{{item.value}}"
+    bindtap="onTap"
+  >{{item.label}}</view>
+</view>

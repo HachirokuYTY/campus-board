@@ -1,0 +1,30 @@
+name: Build checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            admin/package-lock.json
+            server/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm ci --prefix server
+      - name: Check server syntax
+        run: git ls-files -z 'server/*.js' | xargs -0 -n 1 node --check
+      - run: npm ci --prefix admin
+      - run: npm run build --prefix admin

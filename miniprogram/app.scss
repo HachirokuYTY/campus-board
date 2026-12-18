@@ -1,0 +1,157 @@
+// ===== 全局主题：清新校园风（青草绿 + 奶油纸 + 木牌） =====
+$green: #3BA776;
+$green-light: #E8F5EF;
+$blue: #7EC8E3;
+$yellow: #FFD97A;
+$orange: #FF8A4C;          // 仅价格 / CTA 点缀
+$bg: #FFF9EF;              // 奶油纸
+$card: #FFFFFF;
+$wood-dark: #C98B4B;
+$wood-light: #E3B77A;
+$wood-text: #4A3423;
+$text: #2F3A34;
+$text-sub: #6C7A70;
+$text-muted: #A3ADA5;
+$border: #EFE7DA;
+
+page {
+  background: $bg;
+  color: $text;
+  font-size: 26rpx;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  box-sizing: border-box;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: $card;
+  border-radius: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(74, 52, 35, 0.06);
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 木牌图标（游戏委托板风格） ===== */
+.wood {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, $wood-light 0%, $wood-dark 100%);
+  color: $wood-text;
+  border-radius: 14rpx;
+  font-weight: 700;
+  box-shadow: 0 6rpx 14rpx rgba(74, 52, 35, 0.18),
+              inset 0 2rpx 0 rgba(255, 255, 255, 0.35),
+              inset 0 -2rpx 0 rgba(74, 52, 35, 0.15);
+  position: relative;
+  box-sizing: border-box;
+}
+/* 两枚小图钉 */
+.wood::before,
+.wood::after {
+  content: "";
+  position: absolute;
+  top: 6rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #8B5E34;
+  box-shadow: inset 0 1rpx 1rpx rgba(255, 255, 255, 0.4);
+}
+.wood::before { left: 10rpx; }
+.wood::after { right: 10rpx; }
+
+/* ===== 状态徽章 ===== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.tag-orange { background: #FFF0E5; color: #E8752E; }
+.tag-blue   { background: #EAF2FA; color: #5A93B8; }
+.tag-teal   { background: $green-light; color: $green; }
+.tag-amber  { background: #FDF5E6; color: #C09A5A; }
+.tag-green  { background: #EDF5EC; color: #7DA87B; }
+.tag-gray   { background: #F2F2F4; color: #A0A0A6; }
+
+/* ===== 按钮 ===== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.btn::after { border: none; }
+.btn-primary { background: $green; color: #fff; }
+.btn-accent  { background: $orange; color: #fff; }
+.btn-ghost   { background: $green-light; color: $green; }
+.btn-sm { height: 64rpx; border-radius: 32rpx; font-size: 26rpx; padding: 0 32rpx; display: inline-flex; }
+
+/* ===== 筛选 chip ===== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 32rpx;
+  margin-right: 16rpx;
+  background: #FFFFFF;
+  color: $text-sub;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.18s ease-out, color 0.18s ease-out;
+}
+.chip.active { background: $green; color: #FFFFFF; font-weight: 600; }
+
+/* ===== 分割线 ===== */
+.divider { height: 1rpx; background: $border; }
+
+/* ===== 输入框 ===== */
+.input {
+  background: #F8F5EF;
+  border-radius: 16rpx;
+  // 原生 input 默认高度约 1.4rem，之前用上下 padding 撑高 + border-box，
+  // 会把内容区压到几像素，输入的字被裁掉看不见。改为固定高度 + 行高居中，上下不留 padding。
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  width: 100%;
+  box-sizing: border-box;
+  // 显式指定文字色：开启 darkmode 后系统深色会改变原生 input/textarea 默认字色，
+  // 不写死会出现「白字白底」看不清的问题
+  color: var(--c-text, #{$text});
+  caret-color: var(--c-primary, #{$green});
+}
+
+.textarea {
+  color: var(--c-text, #{$text});
+  caret-color: var(--c-primary, #{$green});
+}
+
+/* 输入框占位文字：wxml 上挂 placeholder-class="ph" */
+.ph { color: var(--c-text-3, #{$text-muted}); }
+
+/* ===== 空态 / 加载 ===== */
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 100rpx 0; color: $text-muted; font-size: 26rpx;
+}
+.empty-wood {
+  width: 120rpx; height: 140rpx; border-radius: 20rpx;
+  background: linear-gradient(180deg, $wood-light, $wood-dark);
+  display: flex; align-items: center; justify-content: center;
+  color: $wood-text; font-size: 40rpx; font-weight: 700;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(74, 52, 35, 0.18);
+}
+.load-tip { text-align: center; color: $text-muted; padding: 24rpx 0; font-size: 22rpx; }

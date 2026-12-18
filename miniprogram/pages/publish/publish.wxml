@@ -1,0 +1,40 @@
+<view class="page {{themeClass}}">
+  <view class="card form">
+    <view class="field">
+      <view class="label">任务标题 <text class="req">*</text></view>
+      <input class="input" placeholder="例如：帮取快递到3号楼" maxlength="30"
+             value="{{title}}" data-field="title" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">任务描述 <text class="req">*</text></view>
+      <textarea class="textarea" placeholder="详细说明需求、要求、时间等" maxlength="500"
+                value="{{description}}" data-field="description" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">委托积分<text class="req">*</text></view>
+      <input class="input" type="number" placeholder="输入 1 至 100 的整数"
+             value="{{budget}}" data-field="budget" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">标签</view>
+      <view class="tag-grid">
+        <view class="tag-opt {{item.selected ? 'on' : ''}}"
+              wx:for="{{tagOptions}}" wx:key="name"
+              data-tag="{{item.name}}" bindtap="toggleTag">{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">交接地点</view>
+      <input class="input" placeholder="例如：图书馆门口 / 食堂一楼" maxlength="50"
+             value="{{location}}" data-field="location" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="tip">积分在发布后冻结，验收后发给接单人。</view>
+  <button class="btn btn-accent submit" bindtap="submit"
+          disabled="{{submitting}}">{{submitting ? '发布中...' : '确认发布'}}</button>
+</view>

@@ -1,0 +1,56 @@
+<view class="page {{themeClass}}" wx:if="{{item}}">
+  <!-- 图片轮播 -->
+  <swiper wx:if="{{item.imageList.length}}" class="swiper" indicator-dots="{{item.imageList.length > 1}}" circular autoplay="{{false}}">
+    <swiper-item wx:for="{{item.imageList}}" wx:key="*this">
+      <image class="swiper-img" src="{{item}}" mode="aspectFill" data-src="{{item}}" binderror="onImageError" />
+    </swiper-item>
+  </swiper>
+  <view wx:else class="card">卖家尚未提供可查看的商品实拍图</view>
+
+  <!-- 基本信息 -->
+  <view class="card">
+    <view class="price-row">
+      <view class="price">¥{{item.price}}</view>
+      <view class="status-tag {{item.status === 0 ? 'on' : ''}}">{{item.status === 0 ? '在售' : '已售出'}}</view>
+    </view>
+    <view class="title">{{item.title}}</view>
+    <view class="meta">
+      <text class="meta-item">{{item.category}}</text>
+      <text class="meta-item">{{item.condition_text}}</text>
+      <text class="meta-item">浏览 {{item.views}}</text>
+    </view>
+  </view>
+
+  <!-- 描述 -->
+  <view class="card">
+    <view class="section-title">物品描述</view>
+    <view class="desc">{{item.description}}</view>
+  </view>
+
+  <!-- 卖家 -->
+  <view class="card">
+    <view class="section-title">卖家信息</view>
+    <view class="seller-row">
+      <image class="seller-avatar" src="{{item.seller_avatar}}" mode="aspectFill" wx:if="{{item.seller_avatar}}" />
+      <view class="seller-avatar placeholder" wx:else>{{item.seller_name ? item.seller_name[0] : '卖'}}</view>
+      <view class="seller-info">
+        <view class="seller-name">{{item.seller_name}}</view>
+        <view class="seller-school">{{item.seller_school || '本校学生'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="action-bar">
+    <view class="icon-btn" bindtap="toggleFavorite">
+      <view class="icon">{{favorited ? '⭐' : '☆'}}</view>
+      <view class="icon-text">{{favorited ? '已收藏' : '收藏'}}</view>
+    </view>
+    <block wx:if="{{isSeller}}">
+      <view class="btn btn-accent btn-sm" bindtap="markSold" wx:if="{{item.status === 0}}">标记售出</view>
+    </block>
+    <block wx:else>
+      <view class="btn btn-accent btn-sm flex-1" bindtap="goChat">咨询卖家</view>
+    </block>
+  </view>
+</view>

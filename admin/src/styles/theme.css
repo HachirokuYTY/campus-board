@@ -1,0 +1,106 @@
+/* Element Plus 主题覆盖：品牌橙 */
+:root {
+  --el-color-primary: #ff7a45;
+  --el-color-primary-light-3: #ff9a62;
+  --el-color-primary-light-5: #ffb896;
+  --el-color-primary-light-7: #ffd3bd;
+  --el-color-primary-light-8: #ffe0d1;
+  --el-color-primary-light-9: #fff1ea;
+  --el-color-primary-dark-2: #f2632b;
+  --el-color-success: #3ecfa0;
+  --el-color-warning: #ffb800;
+  --el-color-danger: #f5483b;
+  --el-color-info: #8f959e;
+  --el-text-color-primary: #1f2329;
+  --el-text-color-regular: #646a73;
+  --el-text-color-secondary: #8f959e;
+  --el-border-color: #e5e6eb;
+  --el-border-color-light: #ededed;
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+  --el-fill-color-light: #fafafa;
+}
+
+.el-button {
+  font-weight: 500;
+}
+
+.el-button--primary {
+  --el-button-hover-bg-color: #ff9a62;
+  --el-button-active-bg-color: #f2632b;
+  box-shadow: 0 2px 6px rgba(255, 122, 69, 0.24);
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 8px;
+}
+
+.el-table {
+  --el-table-header-bg-color: #fafafa;
+  --el-table-border-color: #f0f1f3;
+  --el-table-row-hover-bg-color: #fafafa;
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  height: 44px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #646a73;
+}
+
+.el-table td.el-table__cell {
+  padding: 10px 0;
+}
+
+.el-table .cell {
+  line-height: 20px;
+}
+
+.el-drawer {
+  --el-drawer-padding-primary: 0;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.el-drawer__body {
+  padding: 0;
+}
+
+.el-tabs__item {
+  font-size: 14px;
+}
+
+.el-tabs__nav-wrap::after {
+  height: 1px;
+  background-color: #f0f1f3;
+}
+
+.el-pagination {
+  --el-pagination-button-height: 30px;
+  font-weight: 400;
+}
+
+.el-popper.is-light {
+  border-color: #ededed;
+  box-shadow: 0 6px 24px rgba(31, 35, 41, 0.1);
+}
+
+.el-dropdown-menu__item {
+  font-size: 13px;
+}
+
+.el-message {
+  border-radius: 10px;
+}
+
+.el-checkbox__label,
+.el-radio__label {
+  font-size: 13px;
+  color: #373c43;
+}

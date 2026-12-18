@@ -1,0 +1,35 @@
+<view class="page {{themeClass}}">
+  <view class="story-list">
+    <view class="story-card card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="story-title">{{item.title}}</view>
+      <view class="story-content">{{item.content}}</view>
+      <view class="story-meta">
+        <text class="author">{{item.author_name}}</text>
+        <text class="time">{{item.createdText}}</text>
+      </view>
+      <view class="story-actions">
+        <view class="action" catchtap="like" data-id="{{item.id}}">👍 {{item.likes}}</view>
+        <view class="action">💬 {{item.comment_count || 0}}</view>
+        <view class="action">👀 {{item.views}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0 && !loading}}">还没有故事，来发布第一个吧～</view>
+    <view class="load-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="load-tip" wx:if="{{finished && list.length > 0}}">没有更多了</view>
+  </view>
+
+  <view class="fab" bindtap="openPublish">＋ 发布故事</view>
+
+  <!-- 发布弹窗 -->
+  <view class="mask" wx:if="{{showPublish}}">
+    <view class="publish-panel">
+      <view class="publish-title">发布故事</view>
+      <input class="input" placeholder="标题" value="{{title}}" bindinput="onTitleInput" maxlength="30" />
+      <textarea class="textarea" placeholder="分享你的校园故事..." value="{{content}}" bindinput="onContentInput" maxlength="500" />
+      <view class="publish-btns">
+        <view class="btn btn-ghost btn-sm" bindtap="closePublish">取消</view>
+        <view class="btn btn-accent btn-sm" bindtap="submitPublish">发布</view>
+      </view>
+    </view>
+  </view>
+</view>

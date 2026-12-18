@@ -1,0 +1,137 @@
+// ============================================================
+// 设计令牌 · 构建期常量（不参与主题切换，仅尺寸 / 动效 / 字号）
+// 颜色一律走 CSS 自定义属性，见 app.scss 的 --c-* / --sh-*
+// ============================================================
+
+// 间距
+$gap-page: 32rpx; // 页面左右边距
+$gap-card: 24rpx; // 卡片间距
+$pad-card: 26rpx; // 卡片内边距
+$pad-card-sm: 24rpx;
+
+// 圆角
+$radius-card: 20rpx;
+$radius-img: 16rpx;
+$radius-chip: 12rpx;
+$radius-pill: 999rpx;
+
+// 字号层级
+$fs-title: 36rpx;
+$fs-card-title: 30rpx;
+$fs-body: 26rpx;
+$fs-aux: 22rpx;
+$fs-num: 34rpx;
+
+// 动效
+$dur-fast: 120ms;
+$dur-base: 240ms;
+$dur-slow: 320ms;
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+// 字体
+$font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+
+// ------------------------------------------------------------
+// 浅色主题令牌（方案 A · 奶油活力校园风）
+// ------------------------------------------------------------
+@mixin tokens-light {
+  --c-bg: #fff8f1;
+  --c-bg-soft: #fff3e6;
+  --c-card: #ffffff;
+  --c-card-2: #fffaf5;
+
+  --c-primary: #ff7a45;
+  --c-primary-2: #ff9a62;
+  --c-primary-soft: rgba(255, 122, 69, 0.1);
+  --c-primary-line: rgba(255, 122, 69, 0.28);
+  --c-gradient-primary: linear-gradient(135deg, #ff9a62 0%, #ff7a45 100%);
+  --c-gradient-head: linear-gradient(158deg, #ffb176 0%, #ff9a62 48%, #ffcf7a 100%);
+
+  --c-success: #3ecfa0;
+  --c-success-soft: rgba(62, 207, 160, 0.12);
+  --c-info: #4ea8de;
+  --c-info-soft: rgba(78, 168, 222, 0.12);
+  --c-warn: #ffd166;
+  --c-warn-soft: rgba(255, 209, 102, 0.22);
+  --c-danger: #e5484d;
+  --c-danger-soft: rgba(229, 72, 77, 0.1);
+  --c-pink-soft: rgba(255, 138, 168, 0.14);
+  --c-lilac-soft: rgba(150, 130, 255, 0.14);
+  --c-warn-text: #b98a1e;
+  --c-pink-text: #d8577f;
+  --c-lilac-text: #7a6bd8;
+
+  --c-text: #2d2a26;
+  --c-text-2: #6f675d;
+  --c-text-3: #9a9a9a;
+  --c-text-inv: #ffffff;
+
+  --c-border: rgba(45, 42, 38, 0.06);
+  --c-line: rgba(45, 42, 38, 0.08);
+  --c-input: #fff4ea;
+  --c-mask: rgba(45, 42, 38, 0.45);
+
+  --c-skeleton: rgba(45, 42, 38, 0.06);
+  --c-skeleton-hl: rgba(255, 255, 255, 0.6);
+
+  --sh-card: 0 8rpx 24rpx rgba(255, 122, 69, 0.08);
+  --sh-btn: 0 10rpx 24rpx rgba(255, 122, 69, 0.26);
+  --sh-float: 0 12rpx 32rpx rgba(255, 122, 69, 0.32);
+  --sh-drop: 0 10rpx 30rpx rgba(255, 122, 69, 0.14);
+
+  --c-nav-bg: #ffaf7a;
+  --c-nav-text: white;
+}
+
+// ------------------------------------------------------------
+// 深色主题令牌（暖棕灰底，主色提亮一档）
+// ------------------------------------------------------------
+@mixin tokens-dark {
+  --c-bg: #1f1b18;
+  --c-bg-soft: #2a2420;
+  --c-card: #2a2420;
+  --c-card-2: #332b26;
+
+  --c-primary: #ff8b5c;
+  --c-primary-2: #ffa87a;
+  --c-primary-soft: rgba(255, 139, 92, 0.16);
+  --c-primary-line: rgba(255, 139, 92, 0.34);
+  --c-gradient-primary: linear-gradient(135deg, #ffa87a 0%, #ff8b5c 100%);
+  --c-gradient-head: linear-gradient(158deg, #8c5233 0%, #7a4228 50%, #8a6a2e 100%);
+
+  --c-success: #4dd8ac;
+  --c-success-soft: rgba(77, 216, 172, 0.16);
+  --c-info: #6bb8e8;
+  --c-info-soft: rgba(107, 184, 232, 0.16);
+  --c-warn: #ffd98a;
+  --c-warn-soft: rgba(255, 217, 138, 0.18);
+  --c-danger: #ff6b6b;
+  --c-danger-soft: rgba(255, 107, 111, 0.16);
+  --c-pink-soft: rgba(255, 138, 168, 0.18);
+  --c-lilac-soft: rgba(150, 130, 255, 0.18);
+  --c-warn-text: #ffd98a;
+  --c-pink-text: #ff9fbe;
+  --c-lilac-text: #b3a7ff;
+
+  --c-text: #f4eee6;
+  --c-text-2: #c0b6aa;
+  --c-text-3: #8c8379;
+  --c-text-inv: #241f1b;
+
+  --c-border: rgba(255, 255, 255, 0.07);
+  --c-line: rgba(255, 255, 255, 0.09);
+  --c-input: #332b26;
+  --c-mask: rgba(0, 0, 0, 0.6);
+
+  --c-skeleton: rgba(255, 255, 255, 0.07);
+  --c-skeleton-hl: rgba(255, 255, 255, 0.14);
+
+  --sh-card: 0 8rpx 24rpx rgba(0, 0, 0, 0.3);
+  --sh-btn: 0 10rpx 24rpx rgba(255, 122, 69, 0.2);
+  --sh-float: 0 12rpx 32rpx rgba(0, 0, 0, 0.4);
+  --sh-drop: 0 10rpx 30rpx rgba(0, 0, 0, 0.35);
+
+  --c-nav-bg: #7a4a32;
+  --c-nav-text: white;
+}

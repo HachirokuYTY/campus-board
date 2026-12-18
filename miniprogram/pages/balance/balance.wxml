@@ -1,0 +1,42 @@
+<view class="page {{themeClass}}">
+  <!-- 余额概览 -->
+  <view class="card balance-card">
+    <view class="bc-top">
+      <view>
+        <view class="bc-label">当前积分</view>
+        <view class="bc-amount">{{balance}}</view>
+      </view>
+    </view>
+    <view class="bc-tip">互助积分仅用于站内委托，无现金价值</view>
+  </view>
+
+  <!-- 类型筛选 -->
+  <scroll-view class="type-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="type-chip {{activeType === item.key ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="onType">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="total-tip" wx:if="{{total > 0}}">共 {{total}} 条记录</view>
+
+  <!-- 流水列表 -->
+  <view class="log-list">
+    <view class="card log-item" wx:for="{{list}}" wx:key="id">
+      <view class="li-left">
+        <view class="li-type {{item.isIn ? 'in' : 'out'}}">{{item.typeLabel}}</view>
+        <view class="li-main">
+          <view class="li-remark">{{item.remarkText}}</view>
+          <view class="li-time">{{item.timeText}} · 剩余积分 {{item.balanceText}}</view>
+        </view>
+      </view>
+      <view class="li-amount {{item.isIn ? 'in' : 'out'}}">{{item.amountText}}</view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+      <view class="empty-wood">空</view>
+      <view>还没有积分记录</view>
+    </view>
+    <view class="load-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="load-tip" wx:if="{{finished && list.length > 0}}">没有更多了</view>
+  </view>
+</view>

@@ -1,0 +1,94 @@
+<view class="page {{themeClass}}">
+  <!-- 搜索 -->
+  <view class="search-bar card">
+    <input class="search-input" type="number" placeholder="请输入用户ID"
+           value="{{keyword}}" bindinput="onInput" confirm-type="search" bindconfirm="search" />
+    <view class="search-btn" bindtap="search">查询</view>
+  </view>
+
+  <view class="empty" wx:if="{{mode === 'notFound'}}">未找到相关用户</view>
+  <view class="empty" wx:if="{{mode === 'idle'}}">输入用户ID或昵称查询完整档案</view>
+
+  <!-- 搜索结果列表 -->
+  <view class="result-list" wx:if="{{mode === 'list'}}">
+    <view class="result-item card" wx:for="{{searchResults}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="tapUser">
+      <image class="r-avatar" src="{{item.avatar}}" mode="aspectFill" wx:if="{{item.avatar}}" />
+      <view class="r-avatar placeholder" wx:else>{{item.nickname ? item.nickname[0] : '用'}}</view>
+      <view class="r-info">
+        <view class="r-name">{{item.nickname || '微信用户'}} <text class="r-id">ID: {{item.id}}</text></view>
+        <view class="r-sub">{{item.school}}{{item.department ? ' · ' + item.department : ''}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 档案 -->
+  <block wx:if="{{profile}}">
+    <view class="card user-card">
+      <image class="avatar" src="{{profile.user.avatar}}" mode="aspectFill" wx:if="{{profile.user.avatar}}" />
+      <view class="avatar placeholder" wx:else>{{profile.user.nickname ? profile.user.nickname[0] : '用'}}</view>
+      <view class="u-info">
+        <view class="u-name">
+          {{profile.user.nickname || '微信用户'}}
+          <text class="u-id">ID: {{profile.user.id}}</text>
+        </view>
+        <view class="u-sub">{{profile.user.school}}{{profile.user.department ? ' · ' + profile.user.department : ''}}</view>
+        <view class="u-sub">评分 {{profile.user.rating}} · 成长值 {{profile.user.growth}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">数据统计</view>
+      <view class="stats-grid">
+        <view class="stat"><view class="num">{{profile.stats.publishedTasks}}</view><view class="label">发布任务</view></view>
+        <view class="stat"><view class="num">{{profile.stats.receivedTasks}}</view><view class="label">接单</view></view>
+        <view class="stat"><view class="num">{{profile.stats.completedTasks}}</view><view class="label">完成任务</view></view>
+        <view class="stat"><view class="num">{{profile.stats.publishedItems}}</view><view class="label">闲置</view></view>
+        <view class="stat"><view class="num">{{profile.stats.publishedStories}}</view><view class="label">故事</view></view>
+        <view class="stat"><view class="num">{{profile.stats.badgeCount}}</view><view class="label">勋章</view></view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{profile.badges.length > 0}}">
+      <view class="section-title">获得勋章</view>
+      <view class="badge-list">
+        <view class="badge" wx:for="{{profile.badges}}" wx:key="name">
+          <view class="badge-icon">{{item.icon}}</view>
+          <view class="badge-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{profile.reviews.length > 0}}">
+      <view class="section-title">收到的评价</view>
+      <view class="review" wx:for="{{profile.reviews}}" wx:key="index">
+        <view class="review-head"><text>{{item.reviewer_name}}</text><text class="stars">{{item.rating}}分</text></view>
+        <view class="review-content">{{item.content || '未填写内容'}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{profile.tasks.length > 0}}">
+      <view class="section-title">发布的任务</view>
+      <view class="mini-item" wx:for="{{profile.tasks}}" wx:key="id">
+        <text class="mini-title">{{item.title}}</text>
+        <text class="tag tag-{{STATUS[item.status].type}}">{{STATUS[item.status].text}}</text>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{profile.items.length > 0}}">
+      <view class="section-title">发布的闲置</view>
+      <view class="mini-item" wx:for="{{profile.items}}" wx:key="id">
+        <text class="mini-title">{{item.title}}</text>
+        <text class="mini-price">¥{{item.price}}</text>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{profile.stories.length > 0}}">
+      <view class="section-title">发布的故事</view>
+      <view class="mini-item" wx:for="{{profile.stories}}" wx:key="id">
+        <text class="mini-title">{{item.title}}</text>
+        <text class="mini-likes">👍{{item.likes}}</text>
+      </view>
+    </view>
+  </block>
+</view>

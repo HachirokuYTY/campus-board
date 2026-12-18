@@ -1,0 +1,63 @@
+<view class="page">
+  <!-- 标题栏 -->
+  <view class="topbar">
+    <view class="page-title">闲置市场</view>
+    <view class="page-sub">闲置变钱 · 淘同学好物</view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-icon" bindtap="onSearch"></view>
+    <input class="search-input" placeholder="搜搜教材、数码、宿舍好物…"
+           placeholder-class="ph"
+           value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearch" />
+    <view class="search-clear" wx:if="{{keyword}}" catchtap="clearKeyword">✕</view>
+  </view>
+
+  <!-- 商品分类彩色图标横滑 -->
+  <scroll-view class="cat-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cat-item" wx:for="{{categories}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="onCategory">
+      <view class="cat-icon {{item.icon}}"></view>
+      <view class="cat-name {{activeCategory === item.key ? 'active' : ''}}">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 排序 -->
+  <view class="sort-bar">
+    <view class="sort-item {{sort === 'default' ? 'active' : ''}}" data-sort="default" bindtap="onSort">综合</view>
+    <view class="sort-item {{sort === 'latest' ? 'active' : ''}}" data-sort="latest" bindtap="onSort">最新</view>
+    <view class="sort-item {{sort === 'price_asc' || sort === 'price_desc' ? 'active' : ''}}" data-sort="price" bindtap="onSort">
+      价格 {{sort === 'price_asc' ? '↑' : sort === 'price_desc' ? '↓' : ''}}
+    </view>
+  </view>
+  <view class="divider"></view>
+
+  <!-- 商品双列 -->
+  <view class="goods-grid">
+    <view class="goods-card card" wx:for="{{list}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="goDetail">
+      <image class="goods-img" src="{{item.imageList[0]}}" mode="aspectFill" data-id="{{item.id}}" binderror="onCoverError" wx:if="{{item.imageList.length > 0}}" />
+      <view class="goods-img placeholder" wx:else><view class="goods-wood-icon"></view><text>暂无实拍图</text></view>
+      <view class="goods-body">
+        <view class="goods-title">{{item.title}}</view>
+        <view class="goods-price">¥{{item.price}}</view>
+        <view class="goods-foot">
+          <view class="goods-seller">同学</view>
+          <view class="goods-fav {{item.favorited ? 'on' : ''}}"
+                catchtap="toggleFavorite" data-id="{{item.id}}">{{item.favorited ? '♥' : '♡'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+    <view class="empty-wood">空</view>
+    <view>暂无闲置，去发布一件吧</view>
+  </view>
+  <view class="load-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="load-tip" wx:if="{{finished && list.length > 0}}">没有更多了</view>
+
+  <!-- 发布胶囊 -->
+  <view class="fab" bindtap="goPublish">＋ 发布闲置</view>
+</view>

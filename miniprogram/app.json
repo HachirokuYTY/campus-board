@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/publish/publish",
+    "pages/detail/detail",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/chat/chat",
+    "pages/member/member",
+    "pages/badges/badges",
+    "pages/stories/stories",
+    "pages/story-detail/story-detail",
+    "pages/rank/rank",
+    "pages/settings/settings",
+    "pages/items/items",
+    "pages/item-publish/item-publish",
+    "pages/item-detail/item-detail",
+    "pages/item-chat/item-chat",
+    "pages/balance/balance",
+    "pages/profile/profile",
+    "pages/notifications/notifications"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "@navBgColor",
+    "navigationBarTitleText": "校园委托板",
+    "navigationBarTextStyle": "@navTxtStyle",
+    "backgroundColor": "@bgColor",
+    "backgroundTextStyle": "@bgTxtStyle",
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "@tabBarColor",
+    "selectedColor": "@tabBarSelectedColor",
+    "backgroundColor": "@tabBarBgColor",
+    "borderStyle": "@tabBarBorderStyle",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "任务广场"
+      },
+      {
+        "pagePath": "pages/items/items",
+        "text": "闲置市场"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.fab-wrap {
+  position: fixed;
+  right: 32rpx;
+  z-index: 30;
+  animation: fab-breathe 1.8s ease-in-out infinite;
+}
+
+.fab {
+  position: relative;
+  height: 88rpx;
+  padding: 0 40rpx;
+  border-radius: 999rpx;
+  background: var(--c-gradient-primary);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sh-float);
+  letter-spacing: 1rpx;
+  transition: transform 120ms ease;
+}
+
+.fab-wrap:active .fab {
+  transform: scale(0.97);
+}
+
+.fab-halo {
+  position: absolute;
+  left: -10rpx;
+  top: -10rpx;
+  right: -10rpx;
+  bottom: -10rpx;
+  border-radius: 999rpx;
+  background: var(--c-primary);
+  opacity: 0.12;
+  animation: fab-halo 1.8s ease-out infinite;
+}
+
+@keyframes fab-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4rpx) scale(1.02); }
+}
+
+@keyframes fab-halo {
+  0% { transform: scale(0.96); opacity: 0.18; }
+  70% { transform: scale(1.1); opacity: 0; }
+  100% { transform: scale(1.1); opacity: 0; }
+}

@@ -1,0 +1,98 @@
+<view class="page {{themeClass}}" wx:if="{{task}}">
+  <!-- 头部卡片 -->
+  <view class="card head">
+    <view class="head-row">
+      <view class="head-title">{{task.title}}</view>
+      <view class="tag tag-{{STATUS[task.status].type}}">{{STATUS[task.status].text}}</view>
+    </view>
+    <view class="budget">{{task.budget}} 积分</view>
+    <view class="meta">
+      <view class="meta-item">📍 {{task.location || '线上交接'}}</view>
+      <view class="meta-item">🕒 {{task.createdText}}</view>
+    </view>
+    <view class="task-tags">
+      <view class="mini-tag" wx:for="{{task.tagList}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 描述 -->
+  <view class="card section">
+    <view class="section-title">任务描述</view>
+    <view class="desc">{{task.description}}</view>
+  </view>
+
+  <!-- 发布者 / 接单人信息 -->
+  <view class="card section">
+    <view class="section-title">委托双方</view>
+    <view class="user-row">
+      <image class="avatar" src="{{task.publisher_avatar}}" mode="aspectFill" wx:if="{{task.publisher_avatar}}" />
+      <view class="avatar" wx:else>{{task.publisher_name ? task.publisher_name[0] : '发'}}</view>
+      <view class="user-info">
+        <view class="user-name">{{task.publisher_name}}（发布者）</view>
+        <view class="user-school">{{task.publisher_school || '本校学生'}}</view>
+      </view>
+    </view>
+    <view class="user-row" wx:if="{{task.receiver_name}}">
+      <image class="avatar accent" src="{{task.receiver_avatar}}" mode="aspectFill" wx:if="{{task.receiver_avatar}}" />
+      <view class="avatar accent" wx:else>{{task.receiver_name[0]}}</view>
+      <view class="user-info">
+        <view class="user-name">{{task.receiver_name}}（接单者）</view>
+        <view class="user-school">{{task.receiver_school || '本校学生'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价展示 -->
+  <view class="card section" wx:if="{{task.status === 4 && task.reviews.length > 0}}">
+    <view class="section-title">评价</view>
+    <view class="review-item" wx:for="{{task.reviews}}" wx:key="id">
+      <view class="review-head">
+        <text>{{item.reviewer_name}}</text>
+        <text class="review-stars">{{item.rating}} 分</text>
+      </view>
+      <view class="review-content">{{item.content || '未填写内容'}}</view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <!-- 发布者操作 -->
+    <block wx:if="{{isPublisher}}">
+      <view wx:if="{{task.status === 0}}" class="btn btn-ghost btn-sm" bindtap="cancel">取消任务</view>
+      <view wx:if="{{task.status === 3}}" class="btn btn-accent btn-sm" bindtap="confirm">确认验收</view>
+      <view wx:if="{{task.status === 4 && !myReviewed}}" class="btn btn-accent btn-sm" bindtap="openReview">评价对方</view>
+      <view wx:if="{{task.status === 0}}" class="btn btn-ghost btn-sm chat-btn" bindtap="goChat">留言</view>
+      <view wx:if="{{task.status >= 1 && task.status <= 4}}" class="btn btn-ghost btn-sm chat-btn" bindtap="goChat">联系对方</view>
+    </block>
+    <!-- 接单者操作 -->
+    <block wx:elif="{{isReceiver}}">
+      <view wx:if="{{task.status === 1}}" class="btn btn-primary btn-sm" bindtap="start">开始任务</view>
+      <view wx:if="{{task.status === 2}}" class="btn btn-accent btn-sm" bindtap="finish">提交完成</view>
+      <view wx:if="{{task.status === 4 && !myReviewed}}" class="btn btn-accent btn-sm" bindtap="openReview">评价对方</view>
+      <view wx:if="{{task.status >= 1 && task.status <= 4}}" class="btn btn-ghost btn-sm chat-btn" bindtap="goChat">联系对方</view>
+    </block>
+    <!-- 潜在接单者 -->
+    <block wx:else>
+      <view wx:if="{{task.status === 0}}" class="btn btn-accent btn-sm" bindtap="accept">立即接单</view>
+      <view wx:if="{{task.status === 0}}" class="btn btn-ghost btn-sm chat-btn" bindtap="goChat">咨询发布者</view>
+    </block>
+  </view>
+
+  <!-- 评价弹窗 -->
+  <view class="mask" wx:if="{{reviewVisible}}">
+    <view class="review-panel">
+      <view class="review-title">评价对方</view>
+      <view class="stars">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this"
+              class="star {{reviewRating >= item ? 'on' : ''}}"
+              data-n="{{item}}" bindtap="onStar">★</text>
+      </view>
+      <textarea class="review-input" placeholder="说说这次委托体验吧～" maxlength="200"
+                value="{{reviewContent}}" bindinput="onReviewInput" />
+      <view class="review-btns">
+        <view class="btn btn-ghost btn-sm" bindtap="closeReview">取消</view>
+        <view class="btn btn-accent btn-sm" bindtap="submitReview">提交</view>
+      </view>
+    </view>
+  </view>
+</view>

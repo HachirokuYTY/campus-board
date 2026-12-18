@@ -1,0 +1,20 @@
+<view class="es">
+  <view class="es-art">
+    <text class="es-spark s1">✨</text>
+    <text class="es-spark s2">🌟</text>
+
+    <view class="es-box">
+      <view class="es-flap left"></view>
+      <view class="es-flap right"></view>
+      <view class="es-box-face">
+        <view class="es-tape"></view>
+      </view>
+      <text class="es-cat">{{emoji}}</text>
+    </view>
+  </view>
+
+  <text class="es-title">{{title}}</text>
+  <text class="es-desc" wx:if="{{desc}}">{{desc}}</text>
+
+  <view class="es-btn" wx:if="{{actionText}}" bindtap="onAction">{{actionText}}</view>
+</view>

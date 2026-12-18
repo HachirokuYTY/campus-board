@@ -1,0 +1,38 @@
+<view class="page {{themeClass}}" wx:if="{{info}}">
+  <!-- 等级卡 -->
+  <view class="card level-card">
+    <view class="level-icon">{{info.member_level === 2 ? '🥇' : info.member_level === 1 ? '🥈' : '🥉'}}</view>
+    <view class="level-info">
+      <view class="level-name">{{info.levelName}}</view>
+      <view class="level-growth">成长值 {{info.growth}}</view>
+    </view>
+  </view>
+
+  <!-- 升级进度 -->
+  <view class="card">
+    <view class="progress-title">距下一等级还需 {{info.nextGrowth - info.growth}} 成长值</view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{info.progress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 权益 -->
+  <view class="card">
+    <view class="section-title">会员权益</view>
+    <view class="benefit-item" wx:for="{{benefits}}" wx:key="name">
+      <view class="b-icon">{{item.icon}}</view>
+      <view class="b-info">
+        <view class="b-name">{{item.name}}</view>
+        <view class="b-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 获取规则 -->
+  <view class="card">
+    <view class="section-title">如何获取成长值</view>
+    <view class="rule-item">📢 发布委托任务 <text class="rule-points">+10</text></view>
+    <view class="rule-item">✅ 完成委托任务 <text class="rule-points">+20</text></view>
+    <view class="rule-item">📖 发布校园故事 <text class="rule-points">+5</text></view>
+  </view>
+</view>

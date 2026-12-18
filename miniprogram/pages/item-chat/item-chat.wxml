@@ -1,0 +1,18 @@
+<view class="chat-page {{themeClass}}">
+  <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{index}}"
+          class="msg-row {{item.from_user === userId ? 'mine' : ''}}">
+      <view class="bubble">{{item.content}}</view>
+    </view>
+    <view wx:if="{{messages.length === 0}}" class="empty">想咨询什么？直接留言给卖家吧～</view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input class="chat-input" placeholder="输入咨询内容..." placeholder-class="ph"
+           value="{{content}}"
+           bindinput="onInput" confirm-type="send" bindconfirm="send" />
+    <view class="send-btn {{content && !submitting ? '' : 'is-disabled'}}" bindtap="send">
+      {{submitting ? '发送中' : '发送'}}
+    </view>
+  </view>
+</view>

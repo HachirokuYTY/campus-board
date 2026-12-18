@@ -1,0 +1,12 @@
+campus.example.com {
+  @backend path /api/* /uploads/* /healthz
+  handle @backend {
+    reverse_proxy 127.0.0.1:3000
+  }
+
+  handle {
+    root * /srv/campus-board/admin/dist
+    try_files {path} /index.html
+    file_server
+  }
+}

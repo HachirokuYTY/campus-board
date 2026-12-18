@@ -1,0 +1,4 @@
+<view class="fab-wrap" style="bottom: {{bottom}}rpx" bindtap="onTap">
+  <view class="fab-halo"></view>
+  <view class="fab">{{text}}</view>
+</view>

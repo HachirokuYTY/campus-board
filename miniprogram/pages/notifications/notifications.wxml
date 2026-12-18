@@ -1,0 +1,8 @@
+<view class="page {{themeClass}}">
+  <view class="notif-item card" wx:for="{{list}}" wx:key="id">
+    <view class="notif-title">{{item.title}}</view>
+    <view class="notif-content">{{item.content}}</view>
+    <view class="notif-time">{{item.createdText}}</view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">暂无通知</view>
+</view>

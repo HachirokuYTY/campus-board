@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "设置",
+  "navigationBarBackgroundColor": "#fff8f1",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#fff8f1",
+  "usingComponents": {
+    "segmented": "/components/segmented/index"
+  }
+}

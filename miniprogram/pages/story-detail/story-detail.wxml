@@ -1,0 +1,33 @@
+<view class="page {{themeClass}}" wx:if="{{story}}">
+  <view class="card">
+    <view class="story-title">{{story.title}}</view>
+    <view class="story-meta">
+      <text>{{story.author_name}}</text>
+      <text class="dot">·</text>
+      <text>{{story.createdText}}</text>
+    </view>
+    <view class="story-content">{{story.content}}</view>
+    <view class="story-actions">
+      <view class="action" bindtap="like">👍 {{story.likes}}</view>
+      <view class="action">👀 {{story.views}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">评论 ({{story.comments.length}})</view>
+    <view class="comment-item" wx:for="{{story.comments}}" wx:key="id">
+      <view class="c-avatar">{{item.author_name ? item.author_name[0] : '客'}}</view>
+      <view class="c-info">
+        <view class="c-name">{{item.author_name}}</view>
+        <view class="c-content">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:if="{{story.comments.length === 0}}" class="empty">还没有评论，来抢沙发～</view>
+  </view>
+
+  <view class="comment-bar">
+    <input class="comment-input" placeholder="写下你的评论..." value="{{commentContent}}"
+           bindinput="onCommentInput" confirm-type="send" bindconfirm="submitComment" />
+    <view class="send-btn" bindtap="submitComment">评论</view>
+  </view>
+</view>

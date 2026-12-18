@@ -1,0 +1,117 @@
+<view class="page">
+  <!-- 个人信息卡 -->
+  <view class="card profile" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+    <view class="avatar placeholder" wx:else>{{userInfo.nickname ? userInfo.nickname[0] : '我'}}</view>
+    <view class="profile-info">
+      <view class="profile-name">
+        {{userInfo.nickname || '微信用户'}}
+        <text class="verified" wx:if="{{userInfo.verified}}">已认证</text>
+      </view>
+      <view class="profile-member" wx:if="{{memberInfo}}">{{memberInfo.levelName}}</view>
+    </view>
+    <view class="edit" bindtap="goPage" data-url="/pages/settings/settings">编辑</view>
+  </view>
+
+  <!-- 未登录 -->
+  <view class="card profile" wx:else>
+    <view class="avatar placeholder">我</view>
+    <view class="profile-info">
+      <view class="profile-name">尚未登录</view>
+      <view class="profile-member">登录后查看完整信息</view>
+    </view>
+    <view class="btn btn-primary btn-sm" bindtap="goLogin">登录</view>
+  </view>
+
+  <!-- 数据区 -->
+  <view class="card stats" wx:if="{{userInfo}}">
+    <view class="stat" bindtap="goBalance">
+      <view class="fn-icon stat-wood fn-balance"></view>
+      <view class="stat-num">{{userInfo.balance}}</view>
+      <view class="stat-label">互助积分</view>
+      <view class="stat-actions">
+        <view class="recharge-tag ghost" catchtap="goBalance">明细</view>
+      </view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <view class="fn-icon stat-wood fn-growth"></view>
+      <view class="stat-num">{{memberInfo ? memberInfo.growth : 0}}</view>
+      <view class="stat-label">成长值</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <view class="fn-icon stat-wood fn-badge"></view>
+      <view class="stat-num">{{memberInfo ? memberInfo.badge_count : 0}}</view>
+      <view class="stat-label">勋章</view>
+    </view>
+  </view>
+
+  <!-- 会员权益横幅 -->
+  <view class="card member-banner" wx:if="{{userInfo && memberInfo}}">
+    <view class="mb-top">
+      <view class="mb-title">{{memberInfo.levelName}} · 校园权益</view>
+      <view class="mb-more" bindtap="goPage" data-url="/pages/member/member">查看权益 ›</view>
+    </view>
+    <view class="mb-perks">
+      <view class="mb-perk">
+        <view class="fn-icon mb-wood fn-coupon"></view>
+        <text class="mb-perk-text">优惠券</text>
+      </view>
+      <view class="mb-perk">
+        <view class="fn-icon mb-wood fn-service"></view>
+        <text class="mb-perk-text">专属客服</text>
+      </view>
+      <view class="mb-perk">
+        <view class="fn-icon mb-wood fn-gift"></view>
+        <text class="mb-perk-text">生日礼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口分组（单行横滑） -->
+  <view class="card group" wx:for="{{groups}}" wx:key="title" wx:if="{{userInfo}}">
+    <view class="group-title">{{item.title}}</view>
+    <scroll-view class="group-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="group-item" wx:for="{{item.items}}" wx:for-item="g" wx:key="name"
+            data-url="{{g.url}}" bindtap="goPage">
+        <view class="fn-icon group-wood {{g.icon}}"></view>
+        <view class="group-name">{{g.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 消息通知 -->
+  <view class="card notice" wx:if="{{userInfo}}" bindtap="goPage" data-url="/pages/notifications/notifications">
+    <view class="fn-icon notice-wood fn-notice"></view>
+    <view class="notice-text">审核反馈、任务状态变更都会在这里</view>
+    <view class="notice-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+    <view class="notice-arrow">›</view>
+  </view>
+
+  <!-- 分段 Tab -->
+  <view class="seg" wx:if="{{userInfo}}">
+    <view class="seg-item {{tab === 'published' ? 'active' : ''}}" data-tab="published" bindtap="switchTab">我发布的</view>
+    <view class="seg-item {{tab === 'received' ? 'active' : ''}}" data-tab="received" bindtap="switchTab">我想要的</view>
+  </view>
+
+  <!-- 内容列表 -->
+  <view class="list" wx:if="{{userInfo}}">
+    <view class="task-card card" wx:for="{{list}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="goDetail">
+      <view class="task-top">
+        <view class="cat-tag">{{item.woodTag}}</view>
+        <view class="tag tag-{{STATUS[item.status].type}}">{{STATUS[item.status].text}}</view>
+      </view>
+      <view class="task-title">{{item.title}}</view>
+      <view class="task-bottom">
+        <view class="task-price">{{item.budget}} 积分</view>
+        <view class="task-meta">{{item.participants}}人参与 · {{item.timeText}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <view class="empty-wood">空</view>
+      <view>暂无内容</view>
+    </view>
+  </view>
+</view>

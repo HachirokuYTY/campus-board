@@ -1,0 +1,27 @@
+<!-- 卡片骨架：任务广场 -->
+<view class="sk-card" wx:if="{{variant === 'card'}}" wx:for="{{list}}" wx:key="*this">
+  <view class="sk-row">
+    <view class="sk sk-avatar"></view>
+    <view class="sk-lines">
+      <view class="sk sk-line w70"></view>
+      <view class="sk sk-line w90"></view>
+    </view>
+  </view>
+  <view class="sk sk-line w60 mt"></view>
+  <view class="sk-foot">
+    <view class="sk sk-price"></view>
+    <view class="sk sk-pill"></view>
+  </view>
+</view>
+
+<!-- 瀑布流骨架：闲置市场 -->
+<view class="sk-grid" wx:if="{{variant === 'grid'}}">
+  <view class="sk-col" wx:for="{{[0,1]}}" wx:key="*this" wx:for-item="col">
+    <view class="sk-item" wx:for="{{list}}" wx:key="*this" wx:for-item="it">
+      <view class="sk sk-img" style="height: {{it % 2 === col ? 300 : 240}}rpx"></view>
+      <view class="sk sk-line w90 mt"></view>
+      <view class="sk sk-line w60 mt"></view>
+      <view class="sk sk-line w40 mt"></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<view class="chat-page {{themeClass}}">
+  <!-- 留言模式（发布者，无 peerId） -->
+  <block wx:if="{{!peerId}}">
+    <scroll-view class="board-list" scroll-y>
+      <view class="board-section">
+        <view class="board-title">任务留言</view>
+        <view class="bubble board-bubble" wx:for="{{messages}}" wx:key="id">{{item.content}}</view>
+        <view wx:if="{{messages.length === 0}}" class="empty">暂无留言，可在此补充任务说明</view>
+      </view>
+
+      <view class="board-section" wx:if="{{sessions.length > 0}}">
+        <view class="board-title">咨询我的同学（点击回复）</view>
+        <view class="session-item" wx:for="{{sessions}}" wx:key="from_user"
+              data-peer="{{item.from_user}}" bindtap="openSession">
+          <view class="s-avatar">{{item.nickname ? item.nickname[0] : '客'}}</view>
+          <view class="s-info">
+            <view class="s-name">{{item.nickname || '同学'}}</view>
+            <view class="s-last">{{item.last_content}}</view>
+          </view>
+          <view class="s-arrow">›</view>
+        </view>
+      </view>
+      <view class="board-section" wx:if="{{sessions.length === 0}}">
+        <view class="board-title">咨询</view>
+        <view class="empty">还没有同学咨询这个任务</view>
+      </view>
+    </scroll-view>
+
+    <view class="input-bar">
+      <input class="chat-input" placeholder="输入留言..." value="{{content}}"
+             bindinput="onInput" confirm-type="send" bindconfirm="send" />
+      <view class="send-btn" bindtap="send">留言</view>
+    </view>
+  </block>
+
+  <!-- 私聊模式（有 peerId） -->
+  <block wx:else>
+    <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+      <view wx:for="{{messages}}" wx:key="id" id="msg-{{index}}"
+            class="msg-row {{item.from_user === userId ? 'mine' : ''}}">
+        <view class="bubble">{{item.content}}</view>
+      </view>
+      <view wx:if="{{messages.length === 0}}" class="empty">打个招呼吧，发布者回复前你只能发送一条消息～</view>
+    </scroll-view>
+
+    <view class="input-bar">
+      <input class="chat-input" placeholder="输入消息..." value="{{content}}"
+             bindinput="onInput" confirm-type="send" bindconfirm="send" />
+      <view class="send-btn" bindtap="send">发送</view>
+    </view>
+  </block>
+</view>

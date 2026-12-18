@@ -1,0 +1,31 @@
+.chat-page { display: flex; flex-direction: column; height: 100vh; background: var(--c-bg, #FFF8F1); }
+.msg-list { flex: 1; padding: 24rpx; box-sizing: border-box; overflow: hidden; }
+.msg-row { display: flex; margin-bottom: 24rpx; }
+.msg-row.mine { justify-content: flex-end; }
+.bubble {
+  max-width: 70%; padding: 20rpx 28rpx; border-radius: 20rpx;
+  background: var(--c-card, #FFFFFF); color: var(--c-text, #2F3A34); font-size: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(255, 122, 69, 0.06);
+  word-break: break-all;
+}
+/* 自己发的消息：主色气泡 + 白字，缺变量时回退到品牌橙，避免「白字透明底」看不见 */
+.msg-row.mine .bubble { background: var(--c-primary, #FF7A45); color: #FFFFFF; }
+
+.input-bar {
+  display: flex; align-items: center; padding: 16rpx 24rpx;
+  background: var(--c-card, #FFFFFF); box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.04);
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+.chat-input {
+  flex: 1; background: var(--c-input, #F8F5EF); border-radius: 40rpx;
+  padding: 18rpx 28rpx; font-size: 28rpx;
+  color: var(--c-text, #2F3A34);
+}
+.send-btn {
+  flex-shrink: 0; margin-left: 20rpx; padding: 18rpx 36rpx;
+  background: var(--c-primary, #FF7A45);
+  background: linear-gradient(135deg, var(--c-primary-2, #FF9A62), var(--c-primary, #FF7A45));
+  color: #FFFFFF; border-radius: 40rpx; font-size: 28rpx; font-weight: 600;
+  transition: opacity 0.15s ease-out;
+}
+.send-btn.is-disabled { opacity: 0.45; }
